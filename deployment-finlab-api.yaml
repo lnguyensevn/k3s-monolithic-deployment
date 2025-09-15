@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finlab-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finlab-api
+  template:
+    metadata:
+      labels:
+        app: finlab-api
+    spec:
+      containers:
+      - name: finlab-api
+        image: registry:5000/finlab-api:1
+        envFrom:
+        - secretRef:
+            name: finlab-secret-api

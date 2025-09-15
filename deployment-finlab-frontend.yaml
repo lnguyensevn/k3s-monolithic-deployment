@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: finlab-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: finlab-frontend
+  template:
+    metadata:
+      labels:
+        app: finlab-frontend
+    spec:
+      containers:
+      - name: finlab-frontend
+        image: registry:5000/finlab-frontend:1
+        envFrom:
+        - secretRef:
+            name: finlab-secret-frontend
